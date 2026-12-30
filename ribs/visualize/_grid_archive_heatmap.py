@@ -175,7 +175,6 @@ def grid_archive_heatmap(
         cell_objectives[cell_idx] = objective_batch
 
         archive_heatmap_1d(
-            archive,
             cell_boundaries=archive.boundaries[0],
             cell_objectives=cell_objectives,
             ax=ax,

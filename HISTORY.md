@@ -1,5 +1,14 @@
 # History
 
+## (Forthcoming)
+
+### Changelog
+
+#### API
+
+- Add `categorical_archive_heatmap` to visualize `CategoricalArchive`
+  ({issue}`614`)
+
 ## 0.12.2
 
 ### Changelog

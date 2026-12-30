@@ -245,7 +245,6 @@ def cvt_archive_heatmap(
         cell_objectives[selected_inv_idx] = objective_batch
 
         ax = archive_heatmap_1d(
-            archive,
             cell_boundaries=cell_boundaries,
             cell_objectives=cell_objectives,
             ax=ax,
