@@ -4,8 +4,10 @@ See README.md for instructions on writing tests.
 """
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pytest
 from matplotlib.testing.decorators import image_comparison
+from numpy.testing import assert_allclose
 
 from ribs.archives import GridArchive
 from ribs.visualize import grid_archive_heatmap
@@ -347,3 +349,15 @@ def test_1d_aspect_greater_than_1(grid_archive_1d):
 def test_1d_aspect_less_than_1(grid_archive_1d):
     plt.figure(figsize=(8, 6))
     grid_archive_heatmap(grid_archive_1d, aspect=0.1)
+
+
+def test_1d_single_elite():
+    archive = GridArchive(solution_dim=1, dims=[4], ranges=[(0, 1)])
+    archive.add_single(solution=[0.3], objective=1.0, measures=[0.3])
+
+    _, ax = plt.subplots()
+    grid_archive_heatmap(archive, ax=ax)
+
+    # Only the second cell, which spans [0.25, 0.5], contains an elite.
+    cell_objectives = np.ma.filled(ax.collections[0].get_array(), np.nan)
+    assert_allclose(cell_objectives, [[np.nan, 1.0, np.nan, np.nan]])
