@@ -171,11 +171,10 @@ def grid_archive_heatmap(
 
     if archive.measure_dim == 1:
         cell_objectives = np.full(archive.cells, np.nan)
-        cell_idx = archive.int_to_grid_index(index_batch).squeeze()
+        cell_idx = archive.int_to_grid_index(index_batch)[:, 0]
         cell_objectives[cell_idx] = objective_batch
 
         archive_heatmap_1d(
-            archive,
             cell_boundaries=archive.boundaries[0],
             cell_objectives=cell_objectives,
             ax=ax,

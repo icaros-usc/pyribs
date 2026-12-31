@@ -14,7 +14,7 @@ from matplotlib.cm import ScalarMappable
 from matplotlib.typing import ColorType
 from pandas import DataFrame
 
-from ribs.archives import ArchiveDataFrame, CVTArchive, GridArchive
+from ribs.archives import ArchiveDataFrame
 
 
 def retrieve_cmap(
@@ -181,7 +181,6 @@ def compute_vmin_vmax(  # pylint: disable = too-many-return-statements
 
 
 def archive_heatmap_1d(
-    archive: GridArchive | CVTArchive,
     *,
     cell_boundaries: np.ndarray,
     cell_objectives: np.ndarray,
@@ -199,12 +198,12 @@ def archive_heatmap_1d(
 
     The y-bounds of the plot are set to [0, 1].
 
-    Currently, this function supports GridArchive and CVTArchive.
+    Currently, this function supports GridArchive, CVTArchive, and CategoricalArchive.
 
     Args:
-        archive: A 1D archive to plot.
-        cell_boundaries: 1D array with the boundaries of the cells. Length should be
-            archive.cells + 1.
+        cell_boundaries: 1D array with the boundaries of the cells, going from left to
+            right. Length should be archive.cells + 1. The first and last boundaries are
+            the x-bounds of the plot.
         cell_objectives: Objectives of all cells in the archive, with the cells going
             from left to right. Length should be archive.cells. Empty cells should have
             objective of NaN.
@@ -227,7 +226,7 @@ def archive_heatmap_1d(
     """
     # Initialize the axis.
     ax = plt.gca() if ax is None else ax
-    ax.set_xlim(archive.lower_bounds[0], archive.upper_bounds[0])
+    ax.set_xlim(cell_boundaries[0], cell_boundaries[-1])
     ax.set_aspect(aspect)
 
     # Turn off yticks; this is a 1D plot so only the x-axis matters.

@@ -347,3 +347,18 @@ def test_1d_aspect_greater_than_1(grid_archive_1d):
 def test_1d_aspect_less_than_1(grid_archive_1d):
     plt.figure(figsize=(8, 6))
     grid_archive_heatmap(grid_archive_1d, aspect=0.1)
+
+
+@image_comparison(
+    baseline_images=["1d_single_elite"],
+    remove_text=False,
+    extensions=["png"],
+    style="mpl20",
+)
+def test_1d_single_elite():
+    archive = GridArchive(solution_dim=1, dims=[4], ranges=[(0, 1)])
+    archive.add_single(solution=[0.3], objective=1.0, measures=[0.3])
+
+    # Only the second cell, which spans [0.25, 0.5], contains an elite.
+    plt.figure(figsize=(8, 6))
+    grid_archive_heatmap(archive)

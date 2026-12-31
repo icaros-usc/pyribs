@@ -17,6 +17,7 @@ object-oriented API, pass the `ax` parameter to these functions.
     aggregate_cdf
     archive_ecdf
     archive_histogram
+    categorical_archive_heatmap
     cvt_archive_3d_plot
     cvt_archive_heatmap
     grid_archive_heatmap
@@ -30,6 +31,7 @@ object-oriented API, pass the `ax` parameter to these functions.
 from ribs.visualize._aggregate_cdf import aggregate_cdf
 from ribs.visualize._archive_ecdf import archive_ecdf
 from ribs.visualize._archive_histogram import archive_histogram
+from ribs.visualize._categorical_archive_heatmap import categorical_archive_heatmap
 from ribs.visualize._cvt_archive_3d_plot import cvt_archive_3d_plot
 from ribs.visualize._cvt_archive_heatmap import cvt_archive_heatmap
 from ribs.visualize._grid_archive_heatmap import grid_archive_heatmap
@@ -47,6 +49,7 @@ __all__ = [
     "aggregate_cdf",
     "archive_ecdf",
     "archive_histogram",
+    "categorical_archive_heatmap",
     "cvt_archive_3d_plot",
     "cvt_archive_heatmap",
     "grid_archive_heatmap",

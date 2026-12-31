@@ -1,5 +1,19 @@
 # History
 
+## (Forthcoming)
+
+### Changelog
+
+#### API
+
+- Add `categorical_archive_heatmap` to visualize `CategoricalArchive`
+  ({issue}`614`, {pr}`737`)
+
+#### Bugs
+
+- Fix `grid_archive_heatmap` for 1D archives that contain only one elite
+  ({pr}`737`)
+
 ## 0.12.2
 
 ### Changelog
