@@ -7,6 +7,7 @@
 #### Bugs
 
 - Fix CI failures caused by new releases of numpy_groupies, torch, and cupy
+  ({pr}`738`)
 
 ## 0.12.2
 
