@@ -1,5 +1,13 @@
 # History
 
+## (Forthcoming)
+
+### Changelog
+
+#### Bugs
+
+- Fix CI failures caused by new releases of numpy_groupies, torch, and cupy
+
 ## 0.12.2
 
 ### Changelog

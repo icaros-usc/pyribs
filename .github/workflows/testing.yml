@@ -65,8 +65,10 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: pytest tests/discount_models tests/archives_torch
       - name: Install cupy
+        # The CUDA version must match that of torch above. Otherwise, torch and
+        # cupy require conflicting versions of cuda-bindings.
         if: matrix.os == 'ubuntu-latest'
-        run: pip install cupy-cuda12x
+        run: pip install cupy-cuda13x
       - name: Test core
         run: pytest tests/archives tests/emitters tests/schedulers
       - name: Install visualize dep
@@ -87,7 +89,7 @@ jobs:
       - name: Install zuko
         # Zuko depends on torch, which we only install on Ubuntu.
         if: matrix.os == 'ubuntu-latest'
-        run: pip install zuko>=1.0.0
+        run: pip install "zuko>=1.0.0"
       - name: Test zuko extra
         if: matrix.os == 'ubuntu-latest'
         run: pytest tests/archives_zuko
@@ -116,7 +118,9 @@ jobs:
           python-version: "3.12"
           channels: conda-forge,defaults
       - name: Install deps
-        run: pip install .[all,dev]
+        # numpy_groupies 0.18.0 fails when NUMBA_DISABLE_JIT is set, as it is in
+        # the next step.
+        run: pip install .[all,dev] "numpy_groupies<0.18.0"
       - name: Test coverage
         env:
           NUMBA_DISABLE_JIT: 1

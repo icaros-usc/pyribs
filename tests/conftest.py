@@ -32,16 +32,19 @@ try:
     from cupy_backends.cuda.api.runtime import (
         CUDARuntimeError,
     )
-
-    cp.empty(0)  # Triggers CUDARuntimeError if there is no GPU available.
-
-    xp_available_backends.append(pytest.param((cp, cp.cuda.Device(0)), id="cupy-gpu"))
 except ImportError:
     # CuPy not installed.
     pass
-except CUDARuntimeError:
-    # GPU not available.
-    pass
+else:
+    try:
+        cp.empty(0)  # Triggers CUDARuntimeError if there is no GPU available.
+
+        xp_available_backends.append(
+            pytest.param((cp, cp.cuda.Device(0)), id="cupy-gpu")
+        )
+    except (ImportError, CUDARuntimeError):
+        # CUDA libraries or GPU not available.
+        pass
 
 
 @pytest.fixture(params=xp_available_backends)
