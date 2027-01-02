@@ -96,7 +96,7 @@ dev = [
 dev-array-api = [
   # Extras when working with the Array API. These can be pretty heavy, so they are
   # separate from `dev`.
-  "cupy-cuda12x",
+  "cupy-cuda13x",
 ]
 
 [project.urls]
